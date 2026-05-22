@@ -1,0 +1,4 @@
+oripa_name,template_number,rate_percent,title_text,probability,guarantee_pt,card_1_name,card_1_img,card_2_name,card_2_img,card_3_name,card_3_img,card_4_name,card_4_img,card_5_name,card_5_img
+斬撃オリパ,1,97,斬撃,1/222,5,リザードンex SAR,https://example.com/card1.jpg,シャワーズ SAR,https://example.com/card2.jpg,ブースター SAR,https://example.com/card3.jpg,,,,,
+ラッキーチャンス,6,100,ラッキーチャンス,1/2,85,リザードンex SAR,https://example.com/card1.jpg,ホウオウex SAR,https://example.com/card2.jpg,,,,,,,
+激アツ祭り,7,105,激アツ,1/50,10,ピカチュウAR,https://example.com/card1.jpg,ミュウex SAR,https://example.com/card2.jpg,ルギアex SAR,https://example.com/card3.jpg,レックウザex SAR,https://example.com/card4.jpg,,,
