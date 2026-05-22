@@ -62,7 +62,7 @@ function setupInventorySheet(ss) {
   const headers = [
     'カードID', 'カード名', 'レア度', '仕入れ先',
     '仕入れ単価', '仕入れ枚数', '封入済み', '在庫残',
-    '相場', '登録日', 'メモ'
+    '買取相場', '登録日', 'メモ'
   ];
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   styleHeader(sheet, headers.length);
@@ -196,7 +196,7 @@ function setupOripaListSheet(ss) {
     sheet.getRange(i, 15).setFormula(
       `=IF(OR(A${i}="",F${i}=0),"",K${i}/F${i})`
     );
-    // 期待値 = オリパ明細のSUM(相場*封入枚数) / 総口数
+    // 期待値 = オリパ明細のSUM(買取相場*封入枚数) / 総口数
     sheet.getRange(i, 16).setFormula(
       `=IF(A${i}="","",SUMIFS('オリパ明細'!H$2:H$5000,'オリパ明細'!A$2:A$5000,A${i})/F${i})`
     );
@@ -280,7 +280,7 @@ function setupOripaDetailSheet(ss) {
 
   const headers = [
     'セットID', 'カードID', 'カード名', '等賞',
-    'レア度', '封入枚数', '原価小計', '相場小計',
+    'レア度', '封入枚数', '原価小計', '買取相場小計',
     '当選確率(%)'
   ];
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
@@ -310,7 +310,7 @@ function setupOripaDetailSheet(ss) {
     sheet.getRange(i, 7).setFormula(
       `=IF(B${i}="","",IFERROR(VLOOKUP(B${i},'カード在庫'!A:E,5,FALSE),0)*F${i})`
     );
-    // 相場小計 = 相場 * 封入枚数
+    // 買取相場小計 = 買取相場 * 封入枚数
     sheet.getRange(i, 8).setFormula(
       `=IF(B${i}="","",IFERROR(VLOOKUP(B${i},'カード在庫'!A:I,9,FALSE),0)*F${i})`
     );
